@@ -1,0 +1,18 @@
+D’FIXER PARKING — CODEX HANDOFF DOCUMENT PACK
+Generated: 2026-12-05
+
+CORE INSTRUCTIONS
+- AGENTS.md — Codex project instructions (created in this conversation).
+
+BASELINE DOCUMENT RECONSTRUCTIONS
+- PRD.md — PRD v1.0 reconstruction with CHANGE-001 addendum; not proven verbatim.
+- TECHNICAL-SPEC.md — Technical Specification v1.0 reconstruction; not proven verbatim.
+- DATABASE-SCHEMA.md — Database schema reconstruction R4; not proven verbatim and not a newly locked baseline.
+
+SUPPORTING WORKING DOCUMENTS
+- DECISION-REGISTER-v0.4.md — working decision register; not a new baseline.
+- API-SPEC.md — API specification draft v0.6; not locked.
+- API-P0-CONSOLIDATION-ADDENDUM.md — working addendum; not final contract.
+- README-CHANGE-001.md — summary of approved member balance/deposit removal.
+
+Read PROVENANCE-AND-STATUS.md before using this package.
