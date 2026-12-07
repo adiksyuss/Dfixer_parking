@@ -9,7 +9,7 @@
 # DATABASE-SCHEMA.md
 
 **Versi naskah:** 1.0-R4 (rekonstruksi; CHANGE-001 + P0-01 detail + P0-02 approved)  
-**Status:** REKONSTRUKSI R4 — P0-02 DISETUJUI; P0-01 MASIH PROPOSED; BASELINE CHECK REQUIRED  
+**Status:** REKONSTRUKSI R4 — P0-01..P0-10 DISETUJUI SECARA KONSEPTUAL PER DECISION REGISTER v0.4; DETAIL FISIK DAN BASELINE CHECK MASIH TERBUKA
 **Acuan:** PRD.md v1.0 dan TECHNICAL-SPEC.md v1.0  
 **Database:** PostgreSQL  
 **Bahasa:** Indonesia
@@ -314,9 +314,9 @@ Mencatat permintaan tindakan yang memerlukan persetujuan:
 
 Permintaan dan keputusan approval harus dapat ditelusuri. `approval_requests` digunakan untuk approval generik selain refund dan manual gate opening yang telah memiliki entitas khusus. `refund_approvals` adalah catatan kanonis keputusan approval refund sesuai FIX-05. Approval manual gate opening dicatat pada entitas khususnya. Backend harus mencegah dua sumber approval untuk tindakan bisnis yang sama. Pasangan `resource_type/resource_id` bukan FK database dan harus dibatasi serta divalidasi Backend.
 
-### 4.9 `audit_logs` — rancangan konseptual audit trail (P0-01 PROPOSED)
+### 4.9 `audit_logs` — rancangan konseptual audit trail (P0-01 DISETUJUI SECARA KONSEPTUAL)
 
-> Bagian ini adalah rancangan konseptual yang dimasukkan dalam rekonstruksi R4 untuk evaluasi. P0-01 belum disetujui pengguna; keberadaan definisi konseptual di dokumen ini tidak menjadikannya tabel baseline yang disetujui atau migration-ready.
+> Bagian ini adalah rancangan konseptual. P0-01 disetujui secara konseptual dalam Decision Register v0.4; definisi ini tetap bukan tabel fisik baseline yang disetujui atau migration-ready.
 
 **Tujuan:** satu append-only record untuk tindakan sensitif, perubahan state penting, keputusan otorisasi, hasil operasi, dan aktivitas administrasi yang perlu ditelusuri. `audit_logs` bukan pengganti operational/application logs, payment events, gate command events, atau incident events; tabel ini menyimpan jejak siapa melakukan apa, terhadap resource mana, kapan, dari sumber mana, dan dengan hasil apa.
 
@@ -1620,11 +1620,11 @@ Hal yang tetap menunggu data/keputusan:
 **Penting:** `v1.0-R1` adalah revisi atas naskah rekonstruksi untuk ditinjau. Ini tidak mengubah otomatis status persetujuan baseline asli `DATABASE-SCHEMA.md v1.0` yang sebelumnya dikunci pengguna. Jangan gunakan naskah ini sebagai migration final sebelum review nama teknis, constraint, tipe data, dan TBD selesai.
 
 
-## 22. P0-01 — Keputusan teknis audit trail (R3)
+## P0-01 — Riwayat rancangan audit trail (R3)
 
-R3 memperinci rancangan audit pada bagian 4.9. Ini tetap usulan teknis sampai pengguna menyetujui P0-01 dan skema dibandingkan dengan baseline asli. R3 tidak menyatakan trigger, privilege, atau migration sudah diterapkan pada database operasional.
+Pada R3, rancangan audit pada bagian 4.9 masih berstatus usulan. Status konseptual P0-01 kemudian disetujui dalam Decision Register v0.4; approval tersebut tidak menyatakan trigger, privilege, atau migration sudah diterapkan pada database operasional.
 
-### 22.1 Cakupan event minimum
+### Cakupan event minimum
 Audit wajib dibuat untuk:
 - autentikasi: login berhasil/gagal, logout, revoke session, lock/unlock akun;
 - user, role, permission, workstation, device credential, dan service identity;
@@ -1637,7 +1637,7 @@ Audit wajib dibuat untuk:
 - akses/export audit dan tindakan administratif atas database/privilege.
 Event telemetry rutin (heartbeat, sensor sample, health polling) tetap berada di event/monitoring domain, bukan audit log kecuali menghasilkan keputusan/perubahan penting.
 
-### 22.2 Status dan batas keputusan
+### Status dan batas keputusan
 - Definisi tabel konseptual: tersedia pada R3.
 - Append-only privilege + trigger: rekomendasi wajib, belum migration-ready.
 - Actor service identity untuk service selain Hardware Service: perlu registry service terpusat atau keputusan penggunaan `system_component_code`.
@@ -1664,12 +1664,14 @@ Keputusan kanonis:
 9. Pembatalan tiket tidak menghapus transaksi, pembayaran, print jobs, atau audit.
 10. Penggantian tiket rusak yang sudah tercetak bukan retry normal dan tetap membutuhkan prosedur terotorisasi terpisah.
 
-P0-01 tetap berstatus PROPOSED dan tidak berubah oleh persetujuan P0-02.
+Pada snapshot 30 November 2026, P0-01 masih PROPOSED. Status tersebut kemudian diperbarui menjadi disetujui secara konseptual dalam Decision Register v0.4.
 
 
 ---
 
 # Addendum Konsolidasi — Status Keputusan P0
+
+Status konseptual pada bagian ini diselaraskan dengan `DECISION-REGISTER-v0.4.md` (2 Desember 2026). Status historis R3/R4 di atas dipertahankan sebagai riwayat dan tidak menyetujui detail schema fisik.
 
 ## P0-02 — Pemisahan tiket dan transaksi parkir
 **APPROVED BY USER — 30 November 2026.** Pertahankan entitas `parking_transactions` dan `parking_tickets` secara terpisah; satu tiket utama maksimum per transaksi; `ticket_print_jobs` untuk percobaan cetak 1:N; retry normal memakai tiket/barcode yang sama; hasil UNKNOWN wajib ditahan dan diperiksa secara fisik oleh Operator melalui rekonsiliasi; gate open hanya setelah bukti cetak tepercaya dan tidak ada reconciliation hold. Pembatalan tidak menghapus histori transaksi, pembayaran, print, atau audit.
@@ -1678,10 +1680,10 @@ P0-01 tetap berstatus PROPOSED dan tidak berubah oleh persetujuan P0-02.
 **APPROVED BY USER — 30 November 2026.** Lease 60 detik dan heartbeat 20 detik. Lease harus persisten, akuisisi atomik, maksimal satu claim aktif per transaksi, dan expiry tidak otomatis membatalkan transaksi/pembayaran. Detail tabel/kolom/constraint masih perlu diperiksa terhadap baseline database yang dikunci sebelum migrasi.
 
 ## P0-01 — Audit log
-**PROPOSED — BELUM DISETUJUI.** Rancangan `audit_logs`, append-only enforcement, actor identity, retention, backup immutable, dan API baca/export tetap berupa usulan. Jangan menganggap seluruh enforcement telah disahkan.
+**DISETUJUI SECARA KONSEPTUAL — Decision Register v0.4.** Audit log DB-backed yang logically append-only dan penulisan audit atomik bersama mutasi sensitif disetujui secara konseptual. Tabel fisik, DDL, privilege, trigger, threat controls, retention, endpoint, dan permission tetap terbuka; approval ini bukan persetujuan migration.
 
 ## P0-04 sampai P0-10
-**PROPOSED — BELUM DISETUJUI.** Termasuk generic API idempotency, inbound event deduplication, cash tender semantics, integer Rupiah, lifecycle state dictionary, relasi manual gate opening ke gate command, dan canonical file metadata registry. Nama tabel/kolom yang disebut dalam proposal bukan skema final sebelum persetujuan.
+**DISETUJUI SECARA KONSEPTUAL — Decision Register v0.4.** P0-04 sampai P0-10 menetapkan arah idempotency, event deduplication, semantik nominal, presisi Rupiah, lifecycle, manual gate command, dan file metadata. Nama tabel/kolom, DDL, constraint, indeks, locking, DTO, permission, protokol perangkat, dan migration tetap terbuka; tidak ada persetujuan skema fisik.
 
 ## CHANGE-001 — Membership balance removal
 **APPROVED — 29 November 2026.** Hapus semua entitas/kolom/endpoint saldo/deposit member. Membership bulanan/tahunan dan identifikasi QR/RFID tetap ada.

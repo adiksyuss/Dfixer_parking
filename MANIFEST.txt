@@ -1,18 +1,33 @@
-D’FIXER PARKING — CODEX HANDOFF DOCUMENT PACK
-Generated: 2026-12-05
+D’FIXER PARKING — PAKET SERAH TERIMA DOKUMEN CODEX
+Dibuat: 2026-12-08
 
-CORE INSTRUCTIONS
-- AGENTS.md — Codex project instructions (created in this conversation).
+PETUNJUK UTAMA
+- AGENTS.md — petunjuk proyek Codex yang disusun dalam percakapan ini.
 
-BASELINE DOCUMENT RECONSTRUCTIONS
-- PRD.md — PRD v1.0 reconstruction with CHANGE-001 addendum; not proven verbatim.
-- TECHNICAL-SPEC.md — Technical Specification v1.0 reconstruction; not proven verbatim.
-- DATABASE-SCHEMA.md — Database schema reconstruction R4; not proven verbatim and not a newly locked baseline.
+STATUS DAN PROVENANCE
+- PROVENANCE-AND-STATUS.md — provenance, batas rekonstruksi, dan penghambat kesiapan.
+- API-SPEC.md merujuk pada dokumen pemetaan dan audit/crosswalk Gate Out yang tidak ada dalam snapshot ini.
 
-SUPPORTING WORKING DOCUMENTS
-- DECISION-REGISTER-v0.4.md — working decision register; not a new baseline.
-- API-SPEC.md — API specification draft v0.6; not locked.
-- API-P0-CONSOLIDATION-ADDENDUM.md — working addendum; not final contract.
-- README-CHANGE-001.md — summary of approved member balance/deposit removal.
+REKONSTRUKSI DOKUMEN BASELINE
+- PRD.md — rekonstruksi PRD v1.0 dengan addendum CHANGE-001; belum terbukti verbatim.
+- TECHNICAL-SPEC.md — rekonstruksi Technical Specification v1.0; belum terbukti verbatim.
+- DATABASE-SCHEMA.md — rekonstruksi schema database R4; belum terbukti verbatim dan bukan baseline baru yang dikunci.
 
-Read PROVENANCE-AND-STATUS.md before using this package.
+DOKUMEN KERJA PENDUKUNG
+- DECISION-REGISTER-v0.4.md — register keputusan kerja; bukan baseline baru.
+- API-SPEC.md — draft spesifikasi API v0.6; belum dikunci.
+- API-P0-CONSOLIDATION-ADDENDUM.md — working addendum; bukan kontrak final.
+- README-CHANGE-001.md — ringkasan perubahan yang disetujui untuk menghapus saldo/deposit member.
+
+PAKET KANDIDAT REBASELINE — BELUM DISETUJUI / BELUM DIKUNCI
+- REBASELINE-CROSSWALK.md — memetakan semua heading sumber, keputusan eksplisit, provenance, dan blocker menggunakan ID RBL baru.
+- PRD-REBASELINE-CANDIDATE.md — membawa seluruh isi rekonstruksi PRD dengan pembungkus status kandidat.
+- TECHNICAL-SPEC-REBASELINE-CANDIDATE.md — membawa seluruh isi rekonstruksi spesifikasi teknis dengan pembungkus status kandidat.
+- DATABASE-SCHEMA-REBASELINE-CANDIDATE.md — membawa seluruh isi rekonstruksi schema database; bukan baseline fisik atau migration.
+- API-SPEC-REBASELINE-CANDIDATE.md — membawa draft API dan rendering addendum konsolidasi P0 dalam Bahasa Indonesia; judul serta prosa audit yang bersifat naratif dilokalkan, sementara istilah dan pengenal teknis dipertahankan. Belum siap sebagai OpenAPI.
+
+DOKUMEN PROSES REBASELINE
+- docs/superpowers/specs/2026-12-07-rebaseline-candidate-documents-design.md — desain paket dokumen kandidat yang telah disetujui.
+- docs/superpowers/plans/2026-12-08-rebaseline-candidate-documents.md — rencana kerja paket dokumen kandidat.
+
+Baca PROVENANCE-AND-STATUS.md sebelum menggunakan paket ini.

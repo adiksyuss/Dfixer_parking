@@ -10,7 +10,7 @@
 **File:** `API-SPEC.md`\
 **Versi:** 0.6 --- P0-03 Gate Out Claim API Contract Addendum (draft)\
 **Tanggal:** 30 November 2026\
-**Status:** DRAFT — P0-02 approved; dokumen belum dikunci; baseline check required.
+**Status:** DRAFT — P0-01..P0-10 disetujui secara konseptual menurut Decision Register v0.4 (2 Desember 2026); dokumen belum dikunci dan baseline check tetap required.
 
 > Dokumen ini mengonsolidasikan rancangan API dan memperbaiki temuan audit
 > API-AUD-01 sampai API-AUD-08. Dokumen ini bukan salinan verbatim seluruh percakapan dan
@@ -20,6 +20,8 @@
 > yang belum ditetapkan ditandai TBD.
 
 > **CHANGE-001 (approved 29 November 2026):** Semua fitur saldo/deposit member dan endpoint balance/top-up/debit/adjustment dihapus. Membership bulanan/tahunan, Admin registration/renewal, QR/RFID, multi-vehicle member, satu sesi aktif lintas kendaraan, dan expiry check di Gate Out tetap dipertahankan.
+
+> **Status P0 terkini:** Decision Register v0.4 (2 Desember 2026) menyatakan P0-01 sampai P0-10 disetujui secara konseptual; label PROPOSED/NOT APPROVED pada bagian yang lebih lama merekam status saat draft tersebut dibuat. Persetujuan ini tidak mengesahkan DDL, DTO/OpenAPI, permission, protokol perangkat, atau migration.
 
 ## 1. Tujuan dan prinsip arsitektur
 
@@ -1019,7 +1021,7 @@ pribadi yang tidak diperlukan tidak boleh masuk ke response.
 
 ### 39.5 Idempotency contract
 
-> **Status keputusan: PROPOSED — P0-04 belum disetujui.** Butir berikut adalah target contract/candidate behavior untuk endpoint yang kelak dinyatakan idempotency-enabled; ini bukan persetujuan generic idempotency store, schema, retention, atau implementation. Scope dan persistence tetap OPEN sampai P0-04 disetujui dan direkonsiliasi dengan baseline database asli.
+> **Status historis revisi 30 November: PROPOSED.** P0-04 kemudian disetujui secara konseptual menurut Decision Register v0.4 (2 Desember 2026). Butir berikut adalah target contract/candidate behavior untuk endpoint yang dinyatakan idempotency-enabled; approval konseptual tidak menetapkan generic idempotency store, schema, retention, atau implementation. Cakupan per endpoint, persistence fisik, dan retention tetap OPEN dan perlu direkonsiliasi dengan baseline database asli.
 
 
 Untuk setiap endpoint idempotent-key-enabled:
@@ -1428,7 +1430,7 @@ kepastian, tetapi dokumen belum disetujui dan belum dikunci.
 - Memperinci audit event sebagai read-only API resource.
 - Menambahkan filter, cursor pagination, permission `audit.read`/`audit.export`, export asynchronous, redaction, dan perilaku fail-closed.
 - Tidak menambahkan endpoint write/delete audit.
-- P0-01 masih usulan; belum disetujui dan belum dikunci.
+Status pada revisi ini (30 November): P0-01 masih usulan; status konseptual diperbarui dalam Decision Register v0.4 (2 Desember), sedangkan detail fisik tetap terbuka.
 
 
 ---
@@ -1506,15 +1508,15 @@ Audit terhadap inventaris endpoint dan kontrak pada bagian 1–47 menghasilkan k
 | Pricing/tariff | Partial | Formula, rounding, tariff policy schema, dan test vectors |
 | Membership | Partial | Permission, identifier lifecycle, subscription schema, serta memastikan tidak ada saldo/deposit |
 | Privilege/waiver | Partial | Separation of duties, approval states, dan sumber data approval |
-| Payment/refund | Partial | P0-06 masih proposal; tender/change persistence dan status provider belum final |
+| Payment/refund | Partial | P0-06 konseptual disetujui; tender/change persistence, status provider dan settlement attempts belum final |
 | Cashier shift/finance | Partial | Cash count detail, transaction boundaries, dan reconciliation source of truth |
 | Reporting/export | Draft inventory | Query contracts, filters, time-zone/cut-off, async operation resource, file authorization |
 | Alerts/incidents | Draft inventory | Event source, transition rules, notification parent and delivery lifecycle |
 | Maintenance/assets | Draft inventory | Evidence/file FK, work-order transition and role scope |
 | Backup/restore | Draft inventory | Job resource, preflight/restore guard, retention and recovery audit |
 | Configuration/deployment | Draft inventory | Version concurrency, deployment persistence and rollback evidence |
-| Audit | Proposal-dependent | P0-01 belum disetujui; physical `audit_logs` gap pada schema rekonstruksi |
-| Device/command/provisioning | Partial | P0-05 event dedupe proposal, command schema version, credential lifecycle and event ordering |
+| Audit | Partial | P0-01 konseptual disetujui; physical `audit_logs` dan mapping masih terbuka |
+| Device/command/provisioning | Partial | Konsep deduplikasi event P0-05 disetujui; schema/protocol perangkat, command version, credential lifecycle dan ordering masih terbuka |
 | Integration/provider | Gap | Provider registry/configuration boundary, secret storage and callback verification |
 
 **Kesimpulan:** inventaris endpoint belum dapat dianggap sebagai API contract lengkap. Hanya beberapa operasi domain kritis yang memiliki request/response minimum. Sebagian besar endpoint lain masih berupa daftar route atau resource tanpa schema, permission spesifik, idempotency policy, transaction boundary, event, dan test case.
@@ -1528,13 +1530,13 @@ Bagian ini merupakan klarifikasi audit yang lebih baru dan mengesampingkan pemba
 
 | Area kontrak | Perilaku yang sudah dapat dipertahankan | Detail yang belum boleh dianggap final |
 |---|---|---|
-| Ticket/print | P0-02 APPROVED: satu tiket utama per transaksi, print job terpisah, UNKNOWN ditahan, retry memakai tiket/barcode sama setelah pemeriksaan fisik | Nama/DDL fisik dan FK harus cocok dengan baseline schema asli; event dedupe generik P0-05 tetap proposal |
+| Ticket/print | P0-02 APPROVED: satu tiket utama per transaksi, print job terpisah, UNKNOWN ditahan, retry memakai tiket/barcode sama setelah pemeriksaan fisik | Nama/DDL fisik dan FK harus cocok dengan baseline schema asli; konsep event dedupe P0-05 disetujui, tetapi persistence/protokol tetap terbuka |
 | Gate Out claim | P0-03 APPROVED: lease 60 detik, heartbeat 20 detik, satu claim aktif per transaksi, expiry bukan cancellation, takeover setelah expiry dengan fencing token | Persistensi DB, endpoint heartbeat/status/release, payload fencing token dan constraint fisik belum final |
-| Audit | Audit trail sebagai kebutuhan bisnis tetap berlaku | `audit_logs` sebagai implementasi fisik P0-01 masih PROPOSED; endpoint tidak boleh menganggap tabel/trigger/privilege tertentu telah disetujui |
-| Idempotency | Operasi non-idempotent wajib memiliki perlindungan terhadap duplikasi dan retry aman | P0-04 generic store, scope final, fingerprint, retention dan status persistence masih PROPOSED; kontrak umum §39.5 belum migration-ready |
-| Inbound event | Event perangkat/provider harus divalidasi, dikorelasikan, dan tidak menimbulkan efek ganda | `inbound_event_receipts` P0-05 masih PROPOSED; jangan menjadikannya dependency fisik. Unique key domain pada `payment_events`/`gate_command_events` juga perlu validasi provider/firmware |
-| Cash tender | Backend menghitung kewajiban dan kembalian; underpayment tidak boleh menyelesaikan transaksi | P0-06 PROPOSED; `cashReceived`, received amount dan change response belum memiliki model persistence final di schema |
-| Currency | API draft menggunakan IDR integer | P0-07 PROPOSED; schema rekonstruksi masih NUMERIC/TBD. Jangan menganggap kontrak tipe uang sudah cocok dengan DB |
+| Audit | P0-01 disetujui secara konseptual | Tabel fisik `audit_logs`, DDL, trigger, privilege, retention, endpoint, dan permission tetap terbuka; jangan menganggap detail implementasi tertentu telah disetujui |
+| Idempotency | P0-04 disetujui secara konseptual: scope, key, fingerprint, lifecycle, replay/conflict/uncertain handling | Generic store fisik, endpoint coverage, retention dan persistence tetap terbuka; kontrak umum §39.5 belum implementation-ready |
+| Inbound event | P0-05 disetujui secara konseptual: source-scoped identity, payload hash, durable receipt sebelum ACK, dedupe dan rekonsiliasi | Tabel fisik `inbound_event_receipts`, unique key, protokol provider/firmware dan retention tetap perlu diputuskan; jangan menjadikannya dependency fisik |
+| Cash tender | P0-06 disetujui secara konseptual: amount due, allocation, uang diterima, kembalian, kas tertahan, dan currency dibedakan | Model persistence, DTO final, aturan alokasi dan pemetaan shift tetap belum lengkap |
+| Currency | P0-07 disetujui secara konseptual: nominal IDR domain memakai bilangan bulat Rupiah | Pilihan BIGINT vs NUMERIC, rentang, pembulatan, dan serialisasi API masih terbuka; jangan menganggap tipe fisik database sudah cocok |
 
 ### 50.2 Kekurangan spesifik Gate Out claim
 
@@ -1551,7 +1553,7 @@ Route, DTO, dan header kandidat acquire/status/renew/release/takeover kini dicat
 
 ### 50.3 Payment/refund dan mapping persistence
 
-§40.5 menerima `cashReceived` dan mengembalikan received/change amount. R4 `payments` hanya mendefinisikan `amount` dan tidak menjelaskan apakah itu kewajiban, tender fisik, atau amount yang berhasil dibayar. `parking_transactions.change_amount` secara eksplisit hanya projection/cache, bukan sumber kebenaran. Karena P0-06 belum disetujui, mapping tunai belum lengkap dan API payment belum siap diimplementasikan.
+§40.5 menerima `cashReceived` dan mengembalikan received/change amount. R4 `payments` hanya mendefinisikan `amount` dan tidak menjelaskan apakah itu kewajiban, tender fisik, atau amount yang berhasil dibayar. `parking_transactions.change_amount` hanya projection/cache, bukan sumber kebenaran. P0-06 kini disetujui secara konseptual, tetapi mapping tunai masih belum lengkap dan API payment belum siap diimplementasikan.
 
 §40.7 mendeskripsikan refund execution dan settlement verification, sedangkan R4 `refunds` menyediakan satu `settlement_reference`/`settled_at` dan `refund_approvals`. Belum ada model percobaan settlement yang eksplisit untuk beberapa attempt atau outcome UNKNOWN. Tentukan apakah `refunds` cukup sebagai satu lifecycle record dengan append-only `payment_events`, atau perlu model attempt terpisah melalui change control; jangan menambah tabel sepihak.
 
@@ -1612,8 +1614,8 @@ Dokumen pendamping `GATE-OUT-API-CONTRACT-ADDENDUM.md` merinci kandidat acquire/
 - Hasil: 4 CRITICAL, 8 HIGH, 4 MEDIUM, 3 LOW; tidak ada route READY.
 - Historical finding: GO-R03 renew path dahulu tidak konsisten antara matrix dan addendum. **RESOLVED pada tingkat method/path** melalui persetujuan pengguna 30 November 2026; Candidate A transaction-scoped adalah canonical dan Candidate B tidak dipilih. Lihat §57.
 - GO-R15 completion tidak boleh menjadi public cashier route; perlakukan sebagai internal domain transition/event handler setelah trusted passage evidence.
-- Payment verify/reconcile wajib memisahkan manual cashier action dari provider/service ingress; P0-04/06/07/08 tetap open.
-- Provider/controller ingress dan physical passage evidence belum implementation-ready; P0-05 tetap PROPOSED dan hardware belum diuji.
+- Payment verify/reconcile wajib memisahkan manual cashier action dari provider/service ingress; konsep P0-04/06/07/08 telah disetujui, sedangkan detail kontrak/persistence tetap open.
+- Provider/controller ingress dan physical passage evidence belum implementation-ready; konsep P0-05 telah disetujui, sedangkan protokol/persistence tetap open dan hardware belum diuji.
 - Audit statis saja; GO-API-001..040, GAP-001..020 dan GDR-001..036 tetap PLANNED ONLY / NOT EXECUTED / NOT VERIFIED.
 
 API-SPEC tetap DRAFT / NOT OPENAPI-READY / NOT APPROVED / NOT LOCKED. Tidak ada perluasan approval P0-03.
@@ -1650,7 +1652,7 @@ GO-R03 method/path is approved only; this does not make the route implementation
 
 ### 56.5 Idempotency status guard
 
-Kontrak umum pada §39.5 harus dibaca sebagai **candidate behavior only**. P0-04 tetap PROPOSED; tidak ada generic idempotency table/store, scope, fingerprint, replay, retention, atau endpoint coverage yang disetujui melalui bagian ini. Endpoint-specific safety behavior yang sudah menjadi invariant domain tetap harus direkonsiliasi tanpa mengasumsikan persistence generik.
+Kontrak umum pada §39.5 harus dibaca sebagai **candidate behavior only**. P0-04 disetujui secara konseptual menurut Decision Register v0.4; generic store, scope per endpoint, fingerprint, replay details, retention, persistence, dan endpoint coverage tetap belum final. Jangan mengasumsikan persistence generik telah disetujui.
 
 ## 57. GO-R03 canonical route decision — 30 November 2026
 
